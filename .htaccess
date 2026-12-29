@@ -1,4 +1,29 @@
 RewriteEngine On
+
+# Refuse dotfiles, including .gitignore and other hidden files.
+RewriteCond %{REQUEST_URI} (^|/)\.
+RewriteRule ^ - [F,L]
+
+# Keep Apache's handling of real files, directories, PHP and static assets.
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^([a-zA-Z0-9]+)/?$ index.php?site=$1 [L]
+RewriteCond %{REQUEST_URI} !\.(?:ico|css|js|gif|jpe?g|png)$ [NC]
+RewriteCond %{REQUEST_URI} !\.php(?:/|$) [NC]
+RewriteRule ^(.+?)/?$ index.php?site=$1 [L,QSA]
+
+DirectoryIndex index.php index.html
+LimitRequestBody 52428800
+
+<IfModule mod_expires.c>
+    <FilesMatch "\.(ico|css|js|gif|jpe?g|png)$">
+        ExpiresActive On
+        ExpiresDefault "access plus 30 days"
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_headers.c>
+    <FilesMatch "\.(ico|css|js|gif|jpe?g|png)$">
+        Header set Pragma "public"
+        Header set Cache-Control "public, max-age=2592000, must-revalidate, proxy-revalidate"
+    </FilesMatch>
+</IfModule>

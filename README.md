@@ -76,12 +76,8 @@ location ~* \.(sqlite3|ht)$ {
 
 ```
 ### Apache configuration (.htaccess) :
-```
-RewriteEngine On
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^([a-zA-Z0-9]+)/?$ index.php?site=$1 [L] 
-```
+
+The Docker image enables `mod_rewrite`, `mod_expires` and `mod_headers`. See [.htaccess](.htaccess) for the rewrite rules, the 50 MB request limit, and static-file caching.
 
 ### Credit :
 Based on code provided by [SilouFR](https://github.com/SilouFr)
