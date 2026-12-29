@@ -31,7 +31,7 @@ Writed to work into subfolder. (don't need to be at the root)
 
 ## Docker
 
-Create `inc/config.php` from `inc/config.example.php` and set `DATABASE_TYPE` to `sqlite3`, `SQLITE3_FILE` to `/var/lib/simple-url-shortener/database.sqlite3`, and `DEFAULT_URL` to `http://localhost:8080`.
+Create `inc/config.php` from `inc/config.example.php`. The defaults are already configured for Docker.
 
 ```sh
 mkdir -p database
@@ -43,6 +43,33 @@ docker run --rm -p 8080:80 \
 ```
 
 Open `http://localhost:8080/installation.php` and follow the installation instructions. The SQLite database is stored in `./database/database.sqlite3`. Use HTTPS for authentication because session cookies are marked as Secure.
+
+### Environment variables
+
+PHP reads these variables with `getenv()` when loading `inc/config.php`; no entrypoint or shell script is required. Pass them with Docker's `-e` option. Environment variables override the corresponding values in `inc/config.php`.
+
+```sh
+docker run --rm -p 8080:80 \
+  -e DATABASE_TYPE=sqlite3 \
+  -e SQLITE3_FILE=/var/lib/simple-url-shortener/database.sqlite3 \
+  -e DEFAULT_URL=http://localhost:8080 \
+  -v "$PWD/database:/var/lib/simple-url-shortener" \
+  simple-url-shortener
+```
+
+| Variable | Default | Description |
+| --- | --- | --- |
+| `DATABASE_TYPE` | `sqlite3` | Database type: `mysql` or `sqlite3`. |
+| `MYSQL_HOST` | `localhost` | MySQL host. |
+| `MYSQL_DATABASE` | `url` | MySQL database name. |
+| `MYSQL_USER` | `url` | MySQL user. |
+| `MYSQL_PASSWORD` | `******` | MySQL password. |
+| `SQLITE3_FILE` | `/var/lib/simple-url-shortener/database.sqlite3` | Path to the SQLite database. |
+| `DEFAULT_URL` | `http://localhost:8080` | Public base URL, without a trailing slash. |
+| `URL_SIZE` | `5` | Number of characters in generated short URLs. |
+| `WEB_THEME` | `dark` | Theme: `dark` or `light`. |
+| `PUBLIC_INSTANCE` | `false` | Set to `true` to allow unauthenticated link creation. |
+| `ALLOW_SIGNIN` | `false` | Set to `true` to allow self-registration. |
 
 **SQLite only:** if you switch to MySQL or PostgreSQL, delete `./database/database.sqlite3` if you no longer need the SQLite data. This file is not used by MySQL or PostgreSQL.
 

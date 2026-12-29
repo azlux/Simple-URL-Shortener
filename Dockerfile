@@ -11,11 +11,6 @@ WORKDIR /var/www/html
 COPY . .
 
 RUN cp inc/config.example.php inc/config.php \
-    && sed -i \
-        -e "s/define('DATABASE_TYPE', 'mysql')/define('DATABASE_TYPE', 'sqlite3')/" \
-        -e "s#define('SQLITE3_FILE', './database.sqlite3')#define('SQLITE3_FILE', '/var/lib/simple-url-shortener/database.sqlite3')#" \
-        -e "s#define('DEFAULT_URL', 'https://azlux.fr')#define('DEFAULT_URL', 'http://localhost:8080')#" \
-        inc/config.php \
     && mkdir -p /var/lib/simple-url-shortener \
     && chown -R www-data:www-data /var/lib/simple-url-shortener
 
