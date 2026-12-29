@@ -44,7 +44,7 @@ if (PUBLIC_INSTANCE != 'true' and empty($username)) {
 include 'inc/header.php';
 
 // Main page
-$code_js = 'javascript:(function () {var d = document;var w = window;var enc = encodeURIComponent;var f =\' ' . DEFAULT_URL . '\';var l = d.location;var p = \'shorten.php?url=\' + enc(l.href) + \'&amp;comment=\' + enc(d.title) + \'&amp;token=' . $token . '\';var u = f + p;var a = function () {if (!w.open(u))l.href = u;};if (/Firefox/.test(navigator.userAgent))setTimeout(a, 0); else a();void(0);})()';
+$code_js = 'javascript:(function () {var d = document;var w = window;var enc = encodeURIComponent;var f =\'' . DEFAULT_URL . '/\';var l = d.location;var p = \'shorten.php?url=\' + enc(l.href) + \'&amp;comment=\' + enc(d.title) + \'&amp;token=' . $token . '\';var u = f + p;var a = function () {if (!w.open(u))l.href = u;};if (/Firefox/.test(navigator.userAgent))setTimeout(a, 0); else a();void(0);})()';
 
 ?>
 
