@@ -29,6 +29,21 @@ Writed to work into subfolder. (don't need to be at the root)
 - delete `installation.php`
 - Create a user, the first one will be an admin (allow you to see no connected shorted links)
 
+## Docker
+
+Create `inc/config.php` from `inc/config.example.php` and set `DATABASE_TYPE` to `sqlite3`, `SQLITE3_FILE` to `/var/lib/simple-url-shortener/database.sqlite3`, and `DEFAULT_URL` to `http://localhost:8080`.
+
+```sh
+mkdir -p data
+docker build -t simple-url-shortener .
+docker run --rm -p 8080:80 \
+  -v "$PWD/inc/config.php:/var/www/html/inc/config.php:ro" \
+  -v "$PWD/data:/var/lib/simple-url-shortener" \
+  simple-url-shortener
+```
+
+Open `http://localhost:8080/installation.php` and follow the installation instructions. The SQLite database is stored in `./data/database.sqlite3`. Use HTTPS for authentication because session cookies are marked as Secure.
+
 ## Warning
 For security reasons, the cookies are set on *https* only (cookie_secure mode)
 Authentification will not for if your website isn't on HTTPS.

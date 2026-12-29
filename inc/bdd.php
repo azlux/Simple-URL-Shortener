@@ -8,7 +8,9 @@ if (DATABASE_TYPE == "mysql") {
         $connexion = new PDO('mysql:host='.MYSQL_HOST.';dbname='.MYSQL_DATABASE.';charset=utf8', MYSQL_USER, MYSQL_PASSWORD);
         $connexion->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     } catch (PDOException $e) {
-        echo $e->getMessage();
+        error_log($e->getMessage());
+        http_response_code(500);
+        exit('Database connection error.');
     }
 }
 elseif (DATABASE_TYPE == "sqlite3") {
@@ -16,7 +18,9 @@ elseif (DATABASE_TYPE == "sqlite3") {
         $connexion = new PDO("sqlite:".SQLITE3_FILE);
         $connexion->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     } catch (PDOException $e) {
-        echo $e->getMessage();
+        error_log($e->getMessage());
+        http_response_code(500);
+        exit('Database connection error.');
     }
 }
 ?>
