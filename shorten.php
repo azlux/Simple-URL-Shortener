@@ -12,7 +12,7 @@ if (PUBLIC_INSTANCE == 'true' and empty($username)){
 }
 
 function short($connexion, $username, $url, $custom, $comment) {
-    if (preg_match("_(^|[\s.:;?\-\]<\(])(https?://[-\w;/?:@&=+$\|\_.!~*\|'()\[\]%#,?]+[\w/#](\(\))?)(?=$|[\s',\|\(\).:;?\-\[\]>\)])_i", $url)) {
+    if (is_valid_http_url($url)) {
         $unic = 0;
         
         # Check if custom already exist
@@ -109,11 +109,19 @@ else { // POST if webpage used
         exit();
     }
 
-    $url = htmlspecialchars(strip_tags($_POST['url']));
-    $comment = (!empty($_POST['comment'])) ? htmlspecialchars(strip_tags($_POST['comment'])) : NULL;
-    $custom = (!empty($_POST['custom'])) ? htmlspecialchars(strip_tags($_POST['custom'])) : NULL;
+    csrf_validate();
+
+    $url = $_POST['url'];
+    $comment = (!empty($_POST['comment'])) ? $_POST['comment'] : NULL;
+    $custom = (!empty($_POST['custom'])) ? $_POST['custom'] : NULL;
     $url_shortened = short($connexion, $username, $url, $custom, $comment);
 }
+if (!isset($url_shortened)) {
+    header('Location: ' . DEFAULT_URL);
+    exit();
+}
+
+$new_url = DEFAULT_URL . '/' . $url_shortened;
 include 'inc/header.php';
 echo '
     <div id="content">
@@ -122,14 +130,14 @@ echo '
         </div>
 
         <div id="shortened">
-            URL shortened : <br /><a id="newURL" href="' . DEFAULT_URL . '/' . $url_shortened . '">' . DEFAULT_URL . '/' . $url_shortened . '</a>
+            URL shortened : <br /><a id="newURL" href="' . html_escape($new_url) . '">' . html_escape($new_url) . '</a>
         </div>
 
         <div id="credits">
             Shortener by Azlux
         </div>
         <script>
-            window.prompt("Copy to clipboard: Ctrl+C, Enter","' . DEFAULT_URL . '/' . $url_shortened . '");
+            window.prompt("Copy to clipboard: Ctrl+C, Enter", ' . js_escape($new_url) . ');
         </script>
     </div>';
 include 'inc/footer.php';

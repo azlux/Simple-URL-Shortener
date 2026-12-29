@@ -3,17 +3,17 @@
 <head>
     <title>Shortener</title>
     <meta charset="utf-8"/>
-    <link rel="stylesheet" href="assets/css/spectre-<?php echo WEB_THEME ?>.css"/>
+    <link rel="stylesheet" href="assets/css/spectre-<?php echo html_escape(WEB_THEME) ?>.css"/>
     <link rel="stylesheet" href="assets/css/icons.min.css"/>
     <link rel="stylesheet" href="assets/css/common.css"/>
 </head>
-<body class="<?php echo WEB_THEME; ?>">
+<body class="<?php echo html_escape(WEB_THEME); ?>">
 <div id="banner" class="flex flex-space">
     <?php
         if(!empty($_SESSION['username'])){
     ?>
     <div class="dropdown">
-        <button class="btn btn-link dropdown-toggle" tabindex="0">Connected as <?php echo $username ?>
+        <button class="btn btn-link dropdown-toggle" tabindex="0">Connected as <?php echo html_escape($_SESSION['username']) ?>
             <i class="icon icon-caret"></i>
         </button>
         <ul class="menu">
@@ -21,7 +21,11 @@
             <button class="btn" onClick="openModal('modal-change-pwd')">Change Password</a>
         </li>
             <li class="menu-item">
-            <button class="btn" onclick="window.location.href = 'login.php?logout'">Logout</button>
+            <form action="login.php" method="post">
+                <?php echo csrf_field(); ?>
+                <input type="hidden" name="logout" value="1">
+                <button class="btn" type="submit">Logout</button>
+            </form>
             </li>
         </ul>
     </div>
@@ -59,6 +63,7 @@
     <div class="modal-body">
       <div class="content">
         <form action="login.php" method="POST" id="login">
+        <?php echo csrf_field(); ?>
         <div class="form-group">
             <label class="form-label" for="login_username">UserName</label>
             <input class="form-input" type="text" id="login_username" name="username"/>
@@ -83,6 +88,7 @@
     <div class="modal-body">
       <div class="content">
         <form action="login.php?signin" method="POST" id="signin">
+        <?php echo csrf_field(); ?>
         <div class="form-group">
             <label class="form-label" for="register_username">UserName</label>
             <input class="form-input" type="text" id="register_username" name="username"/>
@@ -110,7 +116,8 @@
     </div>
     <div class="modal-body">
       <div class="content">
-        <form action="login.php?changepassword" method="POST" id="login">
+        <form action="login.php?changepassword" method="POST" id="change-password">
+        <?php echo csrf_field(); ?>
         <div class="form-group">
             <label class="form-label" for="old_password">Old Password</label>
             <input class="form-input" type="password" id="old_password" name="old_password"/>

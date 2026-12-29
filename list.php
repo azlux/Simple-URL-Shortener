@@ -3,34 +3,43 @@ session_start(['cookie_lifetime' => '1728000', 'name' => 'shortener', 'cookie_ht
 if (!empty($_SESSION['username'])) {
     $username = $_SESSION['username'];
 }
-if (isset($_GET['UNKNOWN']) and ($_SESSION['admin'] == '1')) {
+if (isset($_GET['UNKNOWN']) && isset($_SESSION['admin']) && $_SESSION['admin'] == '1') {
     $username = 'UNKNOWN';
 }
 include 'inc/bdd.php';
 header("Cache-Control: no-cache, must-revalidate");
-$root_url = $_SERVER['REQUEST_URI'];
 
 if (empty($_SESSION['username'])) {
     header('Location: ' . DEFAULT_URL);
     exit();
 }
-    
-if (isset($_GET['delete']) && $_GET['delete'] != "") {
+
+$action = $username == 'UNKNOWN' ? 'list.php?UNKNOWN' : 'list.php';
+
+if (isset($_POST['delete']) && is_string($_POST['delete']) && $_POST['delete'] !== '') {
+    csrf_validate();
     $req = $connexion->prepare('DELETE FROM shortener WHERE username= ? AND short = ?');
-    $req->execute(array($username, $_GET['delete']));
+    $req->execute(array($username, $_POST['delete']));
     $req->closeCursor();
 }
-elseif (!empty($_GET['deleteRange']) ){
+elseif (!empty($_POST['deleteRange'])) {
+    csrf_validate();
+    $days = filter_var($_POST['deleteRange'], FILTER_VALIDATE_INT, array('options' => array('min_range' => 0)));
+    if ($days === false) {
+        http_response_code(400);
+        exit('Invalid delete range.');
+    }
+
     $date = new DateTime("UTC");
-    $date->modify('-'.$_GET['deleteRange'].' day');
+    $date->modify('-' . $days . ' day');
     $date = $date->format('Y-m-d H:i:s');
-    if (!empty($_GET['keepBM']) && $_GET['keepBM'] == "true") {
+    if (!empty($_POST['keepBM']) && $_POST['keepBM'] == "true") {
         $req = $connexion->prepare('DELETE FROM shortener WHERE username= ? AND date < ? and comment is NULL');
         $req->execute(array($username, $date));
     }
     else {
         $req = $connexion->prepare('DELETE FROM shortener WHERE username= ? AND date < ?');
-    $req->execute(array($username, $date));
+        $req->execute(array($username, $date));
     }
     $req->closeCursor();
 }
@@ -59,52 +68,50 @@ include 'inc/header.php';
         $url = $row['url'];
 
         $linkUrl = sprintf("./%s", $short);
-        $deleteUrl = sprintf("list.php?%sdelete=%s", $username == 'UNKNOWN' ? "UNKNOWN&" : "", $short);
 ?>
     <tr>
         <td>
-            <a href="<?php echo $linkUrl ?>">
-                <?php echo $short; ?>
+            <a href="<?php echo html_escape($linkUrl) ?>">
+                <?php echo html_escape($short); ?>
             </a>
         </td>
         <td>
-            <div><?php echo $comment; ?></div>
-            <a href="<?php echo $linkUrl; ?>">
-                <?php echo $url; ?>
+            <div><?php echo html_escape($comment); ?></div>
+            <a href="<?php echo html_escape($linkUrl); ?>">
+                <?php echo html_escape($url); ?>
             </a>
         </td>
         <td>
-            <?php echo $views; ?>
+            <?php echo html_escape($views); ?>
         </td>
         <td>
-            <a href="<?php echo $deleteUrl; ?>" class="delete">
-                <img src="assets/img/delete-icon.png"/>
-            </a>
+            <form method="post" action="<?php echo html_escape($action); ?>">
+                <?php echo csrf_field(); ?>
+                <input type="hidden" name="delete" value="<?php echo html_escape($short, true); ?>">
+                <button type="submit" class="btn btn-link btn-action" title="Delete">
+                    <img src="assets/img/delete-icon.png" alt="Delete"/>
+                </button>
+            </form>
         </td>
     </tr>
 <?php
-}
-$list->closeCursor();
-if ($username = 'UNKNOWN') {
-    $action = 'list.php?UNKNOWN';
-}
-else {
-    $action='list.php';
-}
+    }
+    $list->closeCursor();
 ?>
 
     </tbody>
     </table>
-    <div id="content" class="form action"> 
-        <form class="form" action="<?php echo $action; ?>" method="get" id="formDelete" >
+    <div id="content" class="form action">
+        <form class="form" action="<?php echo html_escape($action); ?>" method="post" id="formDelete">
+            <?php echo csrf_field(); ?>
             <div class="form-group">
                 <label class="form-label" for="deleteRange">Remove links older than</label>
                 <div class="input-group">
-                    <input class="form-input" type="number" id="deleteRange" name="deleteRange" value="30"/>
+                    <input class="form-input" type="number" id="deleteRange" name="deleteRange" value="30" min="0"/>
                     <span class="input-group-addon">days</span>
                 </div>
             </div>
-            
+
             <div class="form-group">
                 <label class="form-checkbox">
                     <input type="checkbox" name="keepBM" value="true">
@@ -116,4 +123,3 @@ else {
         </form>
     </div>
 <?php include 'inc/footer.php';?>
-

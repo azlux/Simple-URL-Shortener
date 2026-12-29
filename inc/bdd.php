@@ -1,5 +1,6 @@
 <?php
 require 'config.php';
+require_once 'security.php';
 
 
 if (DATABASE_TYPE == "mysql") {

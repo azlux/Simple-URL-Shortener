@@ -20,7 +20,8 @@ if (isset($_GET['site']) && !empty($_GET['site'])) { //url shortened
         $query_update = $connexion->prepare('UPDATE shortener SET views=? WHERE short=?');
         $query_update->execute(array($views_plus_1, $res_site['short']));
 
-        header('Location: ' . $res_site['url']);
+        $redirect_url = is_valid_http_url($res_site['url']) ? $res_site['url'] : DEFAULT_URL;
+        header('Location: ' . $redirect_url);
     } else {
         header('Location: ' . DEFAULT_URL);
     }
@@ -77,6 +78,7 @@ $code_js = 'javascript:(function () {var d = document;var w = window;var enc = e
     </script>
     <div id="content">
         <form name="url_form" action="shorten.php" method="post">
+            <?php echo csrf_field(); ?>
             <div class="form-group">
                 <label class="form-label" for="shorten_form_url">Link to shorten</label>
                 <input class="form-input" type="text" id="shorten_form_url" name="url"/>
@@ -102,7 +104,7 @@ $code_js = 'javascript:(function () {var d = document;var w = window;var enc = e
                     Simple-URL-Shortener Project
                 </a>
             </div>
-            <a href="<?php echo $code_js ?>" class="btn tooltip" data-tooltip="You can add this link as bookmark
+            <a href="<?php echo html_escape($code_js) ?>" class="btn tooltip" data-tooltip="You can add this link as bookmark
 (click and drop into your bookmark toolbar).
 After that, you can click to short the current url!" onclick="event.preventDefault();"/>Bookmark</a>
         </div>
