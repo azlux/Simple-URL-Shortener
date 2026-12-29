@@ -141,4 +141,4 @@ echo '
         </script>
     </div>';
 include 'inc/footer.php';
-?>
+

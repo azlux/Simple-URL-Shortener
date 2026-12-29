@@ -23,4 +23,4 @@ elseif (DATABASE_TYPE == "sqlite3") {
         exit('Database connection error.');
     }
 }
-?>
+
