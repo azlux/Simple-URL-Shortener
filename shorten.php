@@ -11,6 +11,18 @@ if (PUBLIC_INSTANCE == 'true' and empty($username)){
     $username = 'UNKNOWN';
 }
 
+function truncate_comment($comment) {
+    if ($comment === null) {
+        return null;
+    }
+
+    if (preg_match('/^.{0,50}/us', $comment, $matches)) {
+        return $matches[0];
+    }
+
+    return substr($comment, 0, 50);
+}
+
 function short($connexion, $username, $url, $custom, $comment) {
     if (is_valid_http_url($url)) {
         $unic = 0;
@@ -42,6 +54,7 @@ function short($connexion, $username, $url, $custom, $comment) {
             }
         }
         
+        $comment = truncate_comment($comment);
         $req = $connexion->prepare('INSERT INTO shortener(short,url,comment,username,date,views) VALUES (?,?,?,?,?,?)');
         $req->execute(array($url_shortened, $url, $comment, $username, date("Y-m-d H:i:s"), '0'));
 

@@ -27,6 +27,7 @@ Writed to work into subfolder. (don't need to be at the root)
 - Set you config file
 - Call `installation.php` to setup the database
 - delete `installation.php`
+- For an existing MySQL database, run `migration-comment-50.sql` once to migrate `comment` to `CHAR(50)`
 - Create a user, the first one will be an admin (allow you to see no connected shorted links)
 
 ## Docker

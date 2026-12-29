@@ -1,0 +1,1 @@
+ALTER TABLE shortener MODIFY comment CHAR(50) DEFAULT NULL;

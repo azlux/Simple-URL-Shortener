@@ -88,7 +88,7 @@ $code_js = 'javascript:(function () {var d = document;var w = window;var enc = e
                 </div>
                 <div class="form-group">
                     <label class="form-label" for="shorten_form_comment">Optional comment</label>
-                    <input class="form-input" type="text" id="shorten_form_comment" name="comment" maxlength="30">
+                    <input class="form-input" type="text" id="shorten_form_comment" name="comment" maxlength="50">
                 </div>
                 </div>
             <div>

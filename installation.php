@@ -11,7 +11,7 @@ if ($connexion->errorCode() == 0) {
     CREATE TABLE `shortener` (
       `short` char(".URL_SIZE.") NOT NULL,
       `url` varchar(700) NOT NULL,
-      `comment` char(30) DEFAULT NULL,
+      `comment` char(50) DEFAULT NULL,
       `views` int(11) DEFAULT NULL,
       `username` varchar(25) DEFAULT NULL,
       `date` datetime NOT NULL,
