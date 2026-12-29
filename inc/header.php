@@ -10,16 +10,17 @@
     <link rel="stylesheet" href="assets/css/common.css"/>
 </head>
 <body class="<?php echo html_escape(WEB_THEME); ?>">
-<nav class="main-nav" aria-label="Main navigation">
-    <a class="btn" href="index.php">Home</a>
-    <?php if (!empty($_SESSION['username'])) { ?>
-        <a class="btn" href="list.php">My links</a>
-        <?php if (!empty($_SESSION['admin']) && $_SESSION['admin'] == '1') { ?>
-            <a class="btn" href="list.php?UNKNOWN">UNKNOWN links</a>
-        <?php } ?>
-    <?php } ?>
-</nav>
 <div id="banner" class="flex flex-space">
+    <nav class="main-nav" aria-label="Main navigation">
+        <a class="btn" href="index.php">Home</a>
+        <?php if (!empty($_SESSION['username'])) { ?>
+            <a class="btn" href="list.php">My links</a>
+            <?php if (!empty($_SESSION['admin']) && $_SESSION['admin'] == '1') { ?>
+                <a class="btn" href="list.php?UNKNOWN">UNKNOWN links</a>
+            <?php } ?>
+        <?php } ?>
+    </nav>
+    <div class="account-menu">
     <?php
         if(!empty($_SESSION['username'])){
     ?>
@@ -54,6 +55,7 @@
             }
         }
     ?>
+    </div>
 </div>
 <script>
     function closeAllModals(){
