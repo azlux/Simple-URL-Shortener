@@ -6,15 +6,22 @@ if (!function_exists('simple_url_shortener_env')) {
     }
 }
 
-define('DATABASE_TYPE', simple_url_shortener_env('DATABASE_TYPE', 'sqlite3')); //mysql or sqlite3
+define('DATABASE_TYPE', simple_url_shortener_env('DATABASE_TYPE', 'sqlite3')); // mysql, pgsql or sqlite3
 
-// useless if sqlite3 is selected
+// useless if SQLite or PostgreSQL is selected
 define('MYSQL_HOST', simple_url_shortener_env('MYSQL_HOST', 'localhost'));
 define('MYSQL_DATABASE', simple_url_shortener_env('MYSQL_DATABASE', 'url'));
 define('MYSQL_USER', simple_url_shortener_env('MYSQL_USER', 'url'));
 define('MYSQL_PASSWORD', simple_url_shortener_env('MYSQL_PASSWORD', '******'));
 
-//useless if mysql is selected
+// useless if MySQL or SQLite is selected
+define('POSTGRES_HOST', simple_url_shortener_env('POSTGRES_HOST', 'localhost'));
+define('POSTGRES_PORT', (int) simple_url_shortener_env('POSTGRES_PORT', 5432));
+define('POSTGRES_DATABASE', simple_url_shortener_env('POSTGRES_DATABASE', 'url'));
+define('POSTGRES_USER', simple_url_shortener_env('POSTGRES_USER', 'url'));
+define('POSTGRES_PASSWORD', simple_url_shortener_env('POSTGRES_PASSWORD', '******'));
+
+// useless if MySQL or PostgreSQL is selected
 define('SQLITE3_FILE', simple_url_shortener_env('SQLITE3_FILE', '/var/lib/simple-url-shortener/database.sqlite3'));
 
 define('DEFAULT_URL', simple_url_shortener_env('DEFAULT_URL', 'http://localhost:8080')); // omit the trailing slash!

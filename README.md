@@ -12,7 +12,7 @@ See https://github.com/azlux/Simple-URL-Shortener/issues/15 if you want to give 
 
 The source of this project is https://git.azlux.fr/azlux/Simple-URL-Shortener, **PR are accepted on the source only**.
 
-Simple shortener working with MySQL or SQLite database in PHP.
+Simple shortener working with MySQL, PostgreSQL or SQLite database in PHP.
 The goal is to create a simple and KISS shortener without dependencies.
 The user can add comments for the link to find it faster into its history.
 
@@ -44,6 +44,8 @@ docker run --rm -p 8080:80 \
 
 Open `http://localhost:8080/installation.php` and follow the installation instructions. The SQLite database is stored in `./database/database.sqlite3`. Use HTTPS for authentication because session cookies are marked as Secure.
 
+For PostgreSQL, set `DATABASE_TYPE=pgsql` and configure the `POSTGRES_*` variables below. The Docker image includes the PostgreSQL PDO driver.
+
 ### Environment variables
 
 PHP reads these variables with `getenv()` when loading `inc/config.php`; no entrypoint or shell script is required. Pass them with Docker's `-e` option. Environment variables override the corresponding values in `inc/config.php`.
@@ -59,11 +61,16 @@ docker run --rm -p 8080:80 \
 
 | Variable | Default | Description |
 | --- | --- | --- |
-| `DATABASE_TYPE` | `sqlite3` | Database type: `mysql` or `sqlite3`. |
+| `DATABASE_TYPE` | `sqlite3` | Database type: `mysql`, `pgsql` or `sqlite3` (`postgres` and `postgresql` are also accepted). |
 | `MYSQL_HOST` | `localhost` | MySQL host. |
 | `MYSQL_DATABASE` | `url` | MySQL database name. |
 | `MYSQL_USER` | `url` | MySQL user. |
 | `MYSQL_PASSWORD` | `******` | MySQL password. |
+| `POSTGRES_HOST` | `localhost` | PostgreSQL host. |
+| `POSTGRES_PORT` | `5432` | PostgreSQL port. |
+| `POSTGRES_DATABASE` | `url` | PostgreSQL database name. |
+| `POSTGRES_USER` | `url` | PostgreSQL user. |
+| `POSTGRES_PASSWORD` | `******` | PostgreSQL password. |
 | `SQLITE3_FILE` | `/var/lib/simple-url-shortener/database.sqlite3` | Path to the SQLite database. |
 | `DEFAULT_URL` | `http://localhost:8080` | Public base URL, without a trailing slash. |
 | `URL_SIZE` | `5` | Number of characters in generated short URLs. |

@@ -7,6 +7,11 @@ function installation_table_exists($connexion, $table) {
             'SELECT 1 FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = ?'
         );
     }
+    elseif (in_array(DATABASE_TYPE, array('pgsql', 'postgres', 'postgresql'), true)) {
+        $query = $connexion->prepare(
+            'SELECT 1 FROM information_schema.tables WHERE table_schema = current_schema() AND table_name = ?'
+        );
+    }
     else {
         $query = $connexion->prepare(
             "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?"
@@ -27,23 +32,23 @@ try {
     }
 
     $connexion->exec("
-    CREATE TABLE IF NOT EXISTS `shortener` (
-      `short` char(".URL_SIZE.") NOT NULL,
-      `url` varchar(700) NOT NULL,
-      `comment` char(50) DEFAULT NULL,
-      `views` int(11) DEFAULT NULL,
-      `username` varchar(25) DEFAULT NULL,
-      `date` datetime NOT NULL,
-      PRIMARY KEY (`short`)
+    CREATE TABLE IF NOT EXISTS shortener (
+      short VARCHAR(".URL_SIZE.") NOT NULL,
+      url VARCHAR(700) NOT NULL,
+      comment VARCHAR(50) DEFAULT NULL,
+      views INTEGER DEFAULT NULL,
+      username VARCHAR(25) DEFAULT NULL,
+      date TIMESTAMP NOT NULL,
+      PRIMARY KEY (short)
       );
     ");
     $connexion->exec("
-    CREATE TABLE IF NOT EXISTS `users` (
-      `username` varchar(25) NOT NULL,
-      `password` char(128) NOT NULL,
-      `email` varchar(255) NOT NULL,
-      `token` char(15) NOT NULL,
-      `admin` tinyint(1) NOT NULL DEFAULT '0'
+    CREATE TABLE IF NOT EXISTS users (
+      username VARCHAR(25) NOT NULL,
+      password VARCHAR(128) NOT NULL,
+      email VARCHAR(255) NOT NULL,
+      token VARCHAR(15) NOT NULL,
+      admin SMALLINT NOT NULL DEFAULT 0
       );
     ");
 }
