@@ -4,6 +4,10 @@ RewriteEngine On
 RewriteCond %{REQUEST_URI} (^|/)\.
 RewriteRule ^ - [F,L]
 
+# Deny direct access to the data directory and SQLite database files.
+RewriteRule ^data(?:/|$) - [F,L]
+RewriteRule \.sqlite3$ - [F,L,NC]
+
 # Keep Apache's handling of real files, directories, PHP and static assets.
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d

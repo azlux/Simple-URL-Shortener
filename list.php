@@ -22,7 +22,7 @@ if (isset($_POST['delete']) && is_string($_POST['delete']) && $_POST['delete'] !
     $req->execute(array($username, $_POST['delete']));
     $req->closeCursor();
 }
-elseif (!empty($_POST['deleteRange'])) {
+elseif (isset($_POST['deleteRange']) && $_POST['deleteRange'] !== '') {
     csrf_validate();
     $days = filter_var($_POST['deleteRange'], FILTER_VALIDATE_INT, array('options' => array('min_range' => 0)));
     if ($days === false) {

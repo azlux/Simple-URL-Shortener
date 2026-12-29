@@ -1,14 +1,33 @@
 <?php
 include("inc/bdd.php");
-require_once('inc/config.php');
 
-if (isset($_GET['ok'])) {
-    echo "<h3>The installation is finish. You need to delete the file  \"installation.php\"  now !!! for safety (check if it work before that :)</h3>";
-    exit;
+function installation_table_exists($connexion, $table) {
+    if (DATABASE_TYPE === 'mysql') {
+        $query = $connexion->prepare(
+            'SELECT 1 FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = ?'
+        );
+    }
+    else {
+        $query = $connexion->prepare(
+            "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?"
+        );
+    }
+
+    $query->execute(array($table));
+    return $query->fetchColumn() !== false;
 }
-if ($connexion->errorCode() == 0) {
-    $connexion->query("
-    CREATE TABLE `shortener` (
+
+try {
+    $shortener_exists = installation_table_exists($connexion, 'shortener');
+    $users_exists = installation_table_exists($connexion, 'users');
+
+    if ($shortener_exists && $users_exists) {
+        http_response_code(403);
+        exit('Installation is disabled because the database is already initialized.');
+    }
+
+    $connexion->exec("
+    CREATE TABLE IF NOT EXISTS `shortener` (
       `short` char(".URL_SIZE.") NOT NULL,
       `url` varchar(700) NOT NULL,
       `comment` char(50) DEFAULT NULL,
@@ -18,8 +37,8 @@ if ($connexion->errorCode() == 0) {
       PRIMARY KEY (`short`)
       );
     ");
-    $connexion->query("
-    CREATE TABLE `users` (
+    $connexion->exec("
+    CREATE TABLE IF NOT EXISTS `users` (
       `username` varchar(25) NOT NULL,
       `password` char(128) NOT NULL,
       `email` varchar(255) NOT NULL,
@@ -27,12 +46,11 @@ if ($connexion->errorCode() == 0) {
       `admin` tinyint(1) NOT NULL DEFAULT '0'
       );
     ");
-    header('Location: installation.php?ok');
 }
-else {
-    echo "SQL ERROR   ".$connexion->errorCode();
-    exit;
+catch (PDOException $e) {
+    error_log($e->getMessage());
+    http_response_code(500);
+    exit('Installation failed.');
 }
 
-
-
+echo 'Installation complete. The installer is now disabled.';

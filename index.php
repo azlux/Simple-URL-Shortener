@@ -44,7 +44,7 @@ if (PUBLIC_INSTANCE != 'true' and empty($username)) {
 include 'inc/header.php';
 
 // Main page
-$code_js = 'javascript:(function () {var d = document;var w = window;var enc = encodeURIComponent;var f =\'' . DEFAULT_URL . '/\';var l = d.location;var p = \'shorten.php?url=\' + enc(l.href) + \'&amp;comment=\' + enc(d.title) + \'&amp;token=' . $token . '\';var u = f + p;var a = function () {if (!w.open(u))l.href = u;};if (/Firefox/.test(navigator.userAgent))setTimeout(a, 0); else a();void(0);})()';
+$code_js = 'javascript:(function(){window.location.href=\'' . DEFAULT_URL . '/shorten.php?url=\' + encodeURIComponent(window.location.href) + \'&comment=\' + encodeURIComponent(document.title) + \'&token=' . $token . '\';})();';
 
 ?>
 
@@ -96,11 +96,13 @@ $code_js = 'javascript:(function () {var d = document;var w = window;var enc = e
                 <a class="btn float-right" href="list.php">List of shortened links</a>
             </div>
         </form>
+        <?php if (PUBLIC_INSTANCE == 'true' || !empty($_SESSION['username'])) { ?>
         <div class="flex">
 
             <a href="<?php echo html_escape($code_js) ?>" class="btn tooltip" data-tooltip="You can add this link as bookmark
 (click and drop into your bookmark toolbar).
 After that, you can click to short the current url!" onclick="event.preventDefault();"/>Bookmark</a>
         </div>
+        <?php } ?>
     </main>
 <?php include 'inc/footer.php';?>

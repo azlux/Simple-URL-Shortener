@@ -57,15 +57,7 @@
     ?>
     </div>
 </div>
-<script>
-    function closeAllModals(){
-        document.querySelectorAll('.modal').forEach(m => m.classList.remove('active'))
-    }
 
-    function openModal(modalId){
-        document.getElementById(modalId).classList.add('active')
-    }
-</script>
 <div class="modal modal-sm" id="modal-login">
   <a class="modal-overlay" aria-label="Close"></a>
   <div class="modal-container">
@@ -108,7 +100,7 @@
         </div>
         <div class="form-group">
             <label class="form-label" for="register_password">Password</label>
-            <input class="form-input" type="text" id="register_password" name="password"/>
+            <input class="form-input" type="password" id="register_password" name="password"/>
         </div>
         <div class="form-group">
             <label class="form-label" for="register_email">Email</label>
