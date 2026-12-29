@@ -47,7 +47,7 @@ include 'inc/header.php';
 $code_js = 'javascript:(function () {var d = document;var w = window;var enc = encodeURIComponent;var f =\' ' . DEFAULT_URL . '\';var l = d.location;var p = \'shorten.php?url=\' + enc(l.href) + \'&amp;comment=\' + enc(d.title) + \'&amp;token=' . $token . '\';var u = f + p;var a = function () {if (!w.open(u))l.href = u;};if (/Firefox/.test(navigator.userAgent))setTimeout(a, 0); else a();void(0);})()';
 
 ?>
-    <a class="forkit" href="https://github.com/azlux/Simple-URL-Shortener/">
+    <a class="forkit" href="https://github.com/azlux/Simple-URL-Shortener/" target="_blank" rel="noopener noreferrer">
         <span>Fork me on GitHub!</span>
         <span>Get free cookie!</span>
     </a>
@@ -76,7 +76,8 @@ $code_js = 'javascript:(function () {var d = document;var w = window;var enc = e
             i.setCustomValidity(isDisabled ? "This custom url allready exists." : '')
         }
     </script>
-    <div id="content">
+    <main id="content">
+        <h1>URL Shortener</h1>
         <form name="url_form" action="shorten.php" method="post">
             <?php echo csrf_field(); ?>
             <div class="form-group">
@@ -95,12 +96,12 @@ $code_js = 'javascript:(function () {var d = document;var w = window;var enc = e
                 </div>
             <div>
                 <input type="submit" value="Shorten" class="btn btn-primary"/>
-                <button class="btn float-right" onclick="event.preventDefault(); window.location.href = 'list.php'">List of shortened links</button>
+                <a class="btn float-right" href="list.php">List of shortened links</a>
             </div>
         </form>
         <div class="flex">
 	    <div id="credits" class="flex-grow flex-center">
-                <a href="https://github.com/azlux/Simple-URL-Shortener/" class="text-center">
+                <a href="https://github.com/azlux/Simple-URL-Shortener/" class="text-center" target="_blank" rel="noopener noreferrer">
                     Simple-URL-Shortener Project
                 </a>
             </div>
@@ -108,5 +109,5 @@ $code_js = 'javascript:(function () {var d = document;var w = window;var enc = e
 (click and drop into your bookmark toolbar).
 After that, you can click to short the current url!" onclick="event.preventDefault();"/>Bookmark</a>
         </div>
-    </div>
+    </main>
 <?php include 'inc/footer.php';?>

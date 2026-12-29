@@ -1,13 +1,24 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <title>Shortener</title>
     <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="favicon.ico">
     <link rel="stylesheet" href="assets/css/spectre-<?php echo html_escape(WEB_THEME) ?>.css"/>
     <link rel="stylesheet" href="assets/css/icons.min.css"/>
     <link rel="stylesheet" href="assets/css/common.css"/>
 </head>
 <body class="<?php echo html_escape(WEB_THEME); ?>">
+<nav class="main-nav" aria-label="Main navigation">
+    <a class="btn" href="index.php">Home</a>
+    <?php if (!empty($_SESSION['username'])) { ?>
+        <a class="btn" href="list.php">My links</a>
+        <?php if (!empty($_SESSION['admin']) && $_SESSION['admin'] == '1') { ?>
+            <a class="btn" href="list.php?UNKNOWN">UNKNOWN links</a>
+        <?php } ?>
+    <?php } ?>
+</nav>
 <div id="banner" class="flex flex-space">
     <?php
         if(!empty($_SESSION['username'])){
@@ -18,7 +29,7 @@
         </button>
         <ul class="menu">
         <li class="menu-item">
-            <button class="btn" onClick="openModal('modal-change-pwd')">Change Password</a>
+            <button type="button" class="btn" onclick="openModal('modal-change-pwd')">Change Password</button>
         </li>
             <li class="menu-item">
             <form action="login.php" method="post">
@@ -34,11 +45,11 @@
         }
         else{
     ?>
-        <button class="btn" onClick="openModal('modal-login')">Login</button>
+        <button type="button" class="btn" onclick="openModal('modal-login')">Login</button>
         <?php
             if (ALLOW_SIGNIN == 'true'){
         ?>
-            <button class="btn" onClick="openModal('modal-signin')">Sign Up</button>
+            <button type="button" class="btn" onclick="openModal('modal-signin')">Sign Up</button>
         <?php
             }
         }
@@ -57,7 +68,7 @@
   <a class="modal-overlay" aria-label="Close"></a>
   <div class="modal-container">
     <div class="modal-header">
-      <a href="#close" class="btn btn-clear float-right" aria-label="Close"></a>
+      <button type="button" class="btn btn-clear float-right" aria-label="Close"></button>
       <div class="modal-title h5">Login Form</div>
     </div>
     <div class="modal-body">
@@ -82,7 +93,7 @@
   <a class="modal-overlay" aria-label="Close"></a>
   <div class="modal-container">
     <div class="modal-header">
-      <a href="#close" class="btn btn-clear float-right" aria-label="Close"></a>
+      <button type="button" class="btn btn-clear float-right" aria-label="Close"></button>
       <div class="modal-title h5">Register Form</div>
     </div>
     <div class="modal-body">
@@ -111,7 +122,7 @@
   <a class="modal-overlay" aria-label="Close"></a>
   <div class="modal-container">
     <div class="modal-header">
-      <a href="#close" class="btn btn-clear float-right" aria-label="Close"></a>
+      <button type="button" class="btn btn-clear float-right" aria-label="Close"></button>
       <div class="modal-title h5">Change Password Form</div>
     </div>
     <div class="modal-body">

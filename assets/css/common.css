@@ -111,6 +111,7 @@ body > *:not(:last-child) {
 /* list */
 
 #list{
+    width: 100%;
     max-width: 800px;
     margin: auto;
 }
@@ -123,4 +124,65 @@ footer {
     color: #878787;
     position: absolute;
     bottom: 8px;
+}
+
+/* Navigation and list */
+body > .main-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    max-width: 800px;
+    margin: 0 auto 30px;
+}
+
+.main-nav .btn {
+    margin: 0;
+}
+
+.list-page {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.table-responsive {
+    max-width: 800px;
+    margin: 0 auto;
+    overflow-x: auto;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.empty-state {
+    padding: 20px;
+}
+
+@media (max-width: 600px) {
+    .main-nav .btn {
+        flex: 1 1 auto;
+    }
+
+    #content {
+        max-width: 100%;
+        padding: 15px;
+    }
+
+    #list {
+        min-width: 600px;
+    }
+
+    footer {
+        position: static;
+        margin-top: 30px;
+    }
 }

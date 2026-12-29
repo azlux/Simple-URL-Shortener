@@ -45,14 +45,17 @@ elseif (!empty($_POST['deleteRange'])) {
 }
 include 'inc/header.php';
 ?>
-<button class="btn" onclick="window.location.href = 'list.php?UNKNOWN'">Get link from no connected people</button>
-    <table id="list" class="table table-striped table-hover">
-        <thead>
+<main class="list-page">
+    <h1>List of shortened links</h1>
+    <div class="table-responsive">
+        <table id="list" class="table table-striped table-hover">
+            <caption class="sr-only">Shortened links</caption>
+            <thead>
             <tr>
-                <th>Short link</th>
-                <th>Original link</th>
-                <th>Total views</th>
-                <th></th>
+                <th scope="col">Short link</th>
+                <th scope="col">Original link</th>
+                <th scope="col">Total views</th>
+                <th scope="col">Actions</th>
             </tr>
         </thead>
     <tbody>
@@ -60,8 +63,10 @@ include 'inc/header.php';
 
     $list = $connexion->prepare('SELECT * FROM shortener WHERE username= ? ORDER BY date DESC;');
     $list->execute(array($username));
+    $has_links = false;
 
     while ($row = $list->fetch(PDO::FETCH_ASSOC)) {
+        $has_links = true;
         $short = $row['short'];
         $views = $row['views'];
         $comment = $row['comment'];
@@ -88,20 +93,29 @@ include 'inc/header.php';
             <form method="post" action="<?php echo html_escape($action); ?>">
                 <?php echo csrf_field(); ?>
                 <input type="hidden" name="delete" value="<?php echo html_escape($short, true); ?>">
-                <button type="submit" class="btn btn-link btn-action" title="Delete">
-                    <img src="assets/img/delete-icon.png" alt="Delete"/>
+                <button type="submit" class="btn btn-link btn-action" title="Delete" aria-label="Delete link <?php echo html_escape($short, true); ?>">
+                    <img src="assets/img/delete-icon.png" alt=""/>
                 </button>
             </form>
         </td>
     </tr>
 <?php
     }
+    if (!$has_links) {
+?>
+    <tr>
+        <td colspan="4" class="empty-state">No shortened links yet.</td>
+    </tr>
+<?php
+    }
     $list->closeCursor();
 ?>
 
-    </tbody>
-    </table>
-    <div id="content" class="form action">
+            </tbody>
+        </table>
+    </div>
+    <section id="content" class="form action" aria-labelledby="delete-links-title">
+        <h2 id="delete-links-title">Delete old links</h2>
         <form class="form" action="<?php echo html_escape($action); ?>" method="post" id="formDelete">
             <?php echo csrf_field(); ?>
             <div class="form-group">
@@ -121,5 +135,6 @@ include 'inc/header.php';
 
             <input class="btn" type="submit" value="Delete" />
         </form>
-    </div>
+    </section>
+</main>
 <?php include 'inc/footer.php';?>

@@ -124,13 +124,14 @@ if (!isset($url_shortened)) {
 $new_url = DEFAULT_URL . '/' . $url_shortened;
 include 'inc/header.php';
 echo '
-    <div id="content">
+    <main id="content">
         <div id="site">
             <a href=".">Shortener</a>
         </div>
 
         <div id="shortened">
-            URL shortened : <br /><a id="newURL" href="' . html_escape($new_url) . '">' . html_escape($new_url) . '</a>
+            <h1>URL shortened</h1>
+            <a id="newURL" href="' . html_escape($new_url) . '">' . html_escape($new_url) . '</a>
         </div>
 
         <div id="credits">
@@ -139,6 +140,6 @@ echo '
         <script>
             window.prompt("Copy to clipboard: Ctrl+C, Enter", ' . js_escape($new_url) . ');
         </script>
-    </div>';
+    </main>';
 include 'inc/footer.php';
 
